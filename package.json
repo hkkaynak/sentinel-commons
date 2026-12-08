@@ -1,0 +1,53 @@
+{
+  "name": "sentinel-commons",
+  "version": "0.1.0",
+  "description": "Local-first, zero-egress AI prompt firewall, secret/PII redactor, canary trap verifier, MCP server, and tamper-evident audit CLI for small organizations.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sentinel-mcp": "dist/mcp/index.js",
+    "sentinel-audit": "dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/core/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "esbuild src/mcp/index.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/mcp/index.js --external:@modelcontextprotocol/sdk --external:zod && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/cli.js && esbuild src/core/index.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/core/index.js",
+    "audit-cli": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  },
+  "keywords": [
+    "ai-security",
+    "prompt-injection",
+    "dlp",
+    "pii-redaction",
+    "mcp",
+    "audit-trail",
+    "local-first",
+    "open-source"
+  ],
+  "homepage": "https://sentinel.guardino.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hkkaynak/sentinel-commons"
+  }
+}
